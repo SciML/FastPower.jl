@@ -3,6 +3,8 @@ using Test
 
 @test fastpower(1, 1) isa Float64
 @test fastpower(1.0, 1.0) isa Float64
+@test fastpower(0.0, 2.0) === 0.0
+@test fastpower(1.0 + 1.0im, 2.0) ≈ 2.0im
 
 # Dense grids below allocate O(nx*ny) Float64s. On 32-bit the product length /
 # allocation size overflows Int32 (`invalid GenericMemory size`), so use a
